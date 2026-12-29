@@ -216,13 +216,13 @@ library-management-system/
 - Register routers and exception handlers in `app/api/v1/router.py` and `app/main.py`
 
 ### Tasks
-- [ ] Implement standardized error envelope handlers (for `AppError`, `RequestValidationError`, and fallback `500`).
-- [ ] Implement `PaginatedResponse[T]` generic schema.
-- [ ] Build Category CRUD (`POST`, `GET`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}` with `409 CATEGORY_IN_USE` protection).
-- [ ] Build Book CRUD with ISBN normalization, unique ISBN check, category existence check, `available_copies = total_copies` on creation, and `BR-BOOK-04` update logic.
-- [ ] Add `search`, `category_id`, `available_only`, `skip`, `limit` query params on `GET /books`.
-- [ ] Protect `DELETE /books/{id}` against books with borrowing records (`409`).
-- [ ] Test every endpoint and error case in Swagger UI (`/docs`).
+- [x] Implement standardized error envelope handlers (for `AppError`, `RequestValidationError`, and fallback `500`).
+- [x] Implement `PaginatedResponse[T]` generic schema.
+- [x] Build Category CRUD (`POST`, `GET`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}` with `409 CATEGORY_IN_USE` protection).
+- [x] Build Book CRUD with ISBN normalization, unique ISBN check, category existence check, `available_copies = total_copies` on creation, and `BR-BOOK-04` update logic.
+- [x] Add `search`, `category_id`, `available_only`, `skip`, `limit` query params on `GET /books`.
+- [x] Protect `DELETE /books/{id}` against books with borrowing records (`409`).
+- [x] Test every endpoint and error case against PostgreSQL (`200`, `201`, `204`, `400`/`404`/`409`/`422`).
 
 ### Definition of Done
 - Duplicate category names and duplicate ISBNs (even with different hyphens!) return `409`.
