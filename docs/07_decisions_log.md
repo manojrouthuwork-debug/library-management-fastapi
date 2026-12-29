@@ -142,6 +142,22 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Rationale:** Prevents duplicate entries like `978-0-13-468599-1` and `9780134685991`.
 - **Affected Specs:** `docs/03_database_design.md`, `docs/04_api_specification.md`, `docs/05_business_rules.md`, `docs/08_testing_strategy.md`.
 
+### `DEC-017` — Phase 1 Core Dependencies & Python 3.9+ Compatibility
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Use `fastapi>=0.115.0`, `uvicorn[standard]>=0.30.0`, `pydantic-settings>=2.5.0`, `sqlalchemy>=2.0.35`, `psycopg[binary]>=3.2.0` (v3 driver with `postgresql+psycopg://`), and `alembic>=1.13.0`, keeping source files compatible with Python 3.9+ via `from __future__ import annotations`.
+- **Rationale:** `psycopg` v3 is the modern SQLAlchemy 2.x PostgreSQL driver, and Python 3.9.6 is currently installed on the host machine. Auth packages (`PyJWT`, password hashing) will be added in Phase 6 (`OPEN-004` partially resolved).
+- **Alternatives Considered:** `psycopg2-binary` (older v2 driver), requiring Python 3.12+ immediately before Phase 1.
+- **Affected Specs:** `docs/01_project_overview.md`, `docs/06_project_roadmap.md`, `requirements.txt`, `.env.example`.
+
+### `DEC-018` — Default Library Timezone (`Asia/Kolkata`)
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Configure `LIBRARY_TIMEZONE="Asia/Kolkata"` (configurable via `.env`) for determining the library's current calendar date (`issue_date`, `due_date`, `return_date`, and `overdue_days`).
+- **Rationale:** Matches the ₹5/day fine currency and Indian college library scenario while remaining configurable per deployment.
+- **Alternatives Considered:** Hardcoding `UTC` (can shift late-evening local returns across midnight).
+- **Affected Specs:** `docs/05_business_rules.md`, `app/core/config.py`, `.env.example`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)
@@ -150,8 +166,8 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 | :--- | :--- | :---: | :--- | :---: |
 | **OPEN-001** | Should a member have a **maximum active borrow limit** (e.g., 3 or 5 books at once), or unlimited in v1? | Phase 5 | Optional configurable setting (`MAX_BORROWS_PER_MEMBER`, e.g., `5`) | Open |
 | **OPEN-002** | Can the same member borrow **two copies of the exact same book** simultaneously? | Phase 5 | Disallow duplicate active borrow of same `(book_id, member_id)` | Open |
-| **OPEN-003** | Which timezone defines "today" for `issue_date`, `due_date`, and `overdue_days`? | Phase 5 | `Asia/Kolkata` (matches ₹ fine currency) or `UTC` | Open |
-| **OPEN-004** | Exact PostgreSQL driver & auth packages (`psycopg` v3 vs `psycopg2-binary`; `PyJWT` vs `python-jose`; `pwdlib[bcrypt]` vs `bcrypt`) and pinned versions | Phase 1 / Phase 6 | `psycopg[binary]`, `PyJWT`, `pwdlib[argon2]` or `bcrypt` | Open |
+| **OPEN-003** | Which timezone defines "today" for `issue_date`, `due_date`, and `overdue_days`? | Phase 5 | `Asia/Kolkata` | **Resolved (`DEC-018`)** |
+| **OPEN-004** | Exact PostgreSQL driver & auth packages (`psycopg` v3 vs `psycopg2-binary`; `PyJWT` vs `python-jose`; `pwdlib[bcrypt]` vs `bcrypt`) and pinned versions | Phase 1 / Phase 6 | `psycopg[binary]` (chosen), `PyJWT` + `pwdlib[bcrypt]` (pending Phase 6) | **Partially Resolved (`DEC-017`)** |
 | **OPEN-005** | JWT access token expiration duration | Phase 6 | `60` minutes (`ACCESS_TOKEN_EXPIRE_MINUTES=60`) | Open |
 | **OPEN-006** | Should `POST /auth/login` accept JSON only, or also provide an OAuth2 form endpoint so Swagger's built-in "Authorize" popup works directly? | Phase 6 | Keep JSON `POST /auth/login` + optionally add OAuth2-compatible `POST /auth/token` for Swagger | Open |
 | **OPEN-007** | Deployment target for Phase 8 (local Docker only vs Render / Railway / Fly.io / VPS) | Phase 8 | Local Docker Compose first, then pick cloud host | Open |

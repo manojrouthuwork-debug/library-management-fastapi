@@ -61,6 +61,6 @@ For every phase and feature, we follow a 6-step loop:
 
 ## Current Status
 
-- **Current Phase:** Pre-Phase 1 — Specifications & Implementation Plan Complete (no application code yet).
-- **Next Step:** Review open decisions in [`docs/07_decisions_log.md`](docs/07_decisions_log.md) and begin **Phase 1: Environment Setup** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
+- **Current Phase:** Phase 1 Complete (Environment Setup & FastAPI Health App).
+- **Next Step:** Start **Phase 2: Database Setup, SQLAlchemy Models & Alembic Migrations** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) (with PostgreSQL 16 via Docker Compose or local Postgres).
 

@@ -132,13 +132,13 @@ library-management-system/
 - `app/__init__.py`, `app/core/config.py`, `app/api/v1/health.py`, `app/api/v1/router.py`, `app/main.py`
 
 ### Tasks
-- [ ] Verify Python 3.11+ and PostgreSQL are installed locally.
-- [ ] Create and activate a virtual environment (`.venv`).
-- [ ] Install initial dependencies (`fastapi`, `uvicorn[standard]`, `pydantic-settings`, `sqlalchemy`, `psycopg[binary]` or `psycopg2-binary`, `alembic`) — record chosen versions in `07_decisions_log.md`.
-- [ ] Create `.gitignore` ignoring `.venv/`, `__pycache__/`, `.env`, `.pytest_cache/`.
-- [ ] Create `app/core/config.py` loading `APP_NAME`, `DATABASE_URL`, `BORROW_DURATION_DAYS=14`, `FINE_PER_DAY=5.00`, `LIBRARY_TIMEZONE`.
-- [ ] Create `app/main.py` mounting `/api/v1` and exposing `GET /api/v1/health`.
-- [ ] Run `uvicorn app.main:app --reload` and open `http://127.0.0.1:8000/docs`.
+- [x] Verify Python 3.9+ (`3.9.6` on host) and Docker availability (for PostgreSQL 16 in Phase 2).
+- [x] Create and activate a virtual environment (`.venv`).
+- [x] Install initial dependencies (`fastapi`, `uvicorn[standard]`, `pydantic-settings`, `sqlalchemy`, `psycopg[binary]`, `alembic`) — recorded in `DEC-017`.
+- [x] Create `.gitignore` ignoring `.venv/`, `__pycache__/`, `.env`, `.pytest_cache/`.
+- [x] Create `app/core/config.py` loading `APP_NAME`, `DATABASE_URL`, `BORROW_DURATION_DAYS=14`, `FINE_PER_DAY=5.00`, `LIBRARY_TIMEZONE`.
+- [x] Create `app/main.py` mounting `/api/v1` and exposing `GET /api/v1/health`.
+- [x] Run `uvicorn app.main:app --reload` and verify `GET /api/v1/health` (`200`) and `/docs` (`200`).
 
 ### Definition of Done
 - `GET /api/v1/health` returns `200` with `{"status": "ok"}`.
