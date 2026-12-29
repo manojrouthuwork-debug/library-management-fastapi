@@ -61,6 +61,6 @@ For every phase and feature, we follow a 6-step loop:
 
 ## Current Status
 
-- **Current Phase:** Phase 1 Complete (Environment Setup & FastAPI Health App).
-- **Next Step:** Start **Phase 2: Database Setup, SQLAlchemy Models & Alembic Migrations** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) (with PostgreSQL 16 via Docker Compose or local Postgres).
+- **Current Phase:** Phase 2 Complete (PostgreSQL 16, SQLAlchemy Models, Alembic Migrations & DB Health Check).
+- **Next Step:** Start **Phase 3: Categories & Book Management** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
 

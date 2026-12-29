@@ -170,13 +170,13 @@ library-management-system/
 - `scripts/seed.py` (basic sample categories/books/members under `--demo`; Admin seed finalized in Phase 6)
 
 ### Tasks
-- [ ] Create PostgreSQL database `library_db` (and optionally `library_test_db`).
-- [ ] Implement `app/core/database.py` with `engine`, `SessionLocal`, `Base`, and `get_db()`.
-- [ ] Define all 5 models matching [`03_database_design.md`](03_database_design.md), including every `UNIQUE`, `FOREIGN KEY ... ON DELETE RESTRICT`, `CHECK` constraint, and index.
-- [ ] Initialize Alembic and wire `target_metadata = Base.metadata` and `DATABASE_URL` from `app/core/config.py`.
-- [ ] Generate `0001_initial_schema` migration, **inspect every line**, and run `alembic upgrade head`.
-- [ ] Update `GET /api/v1/health` to verify real PostgreSQL connectivity (`200` connected / `503` unreachable).
-- [ ] Confirm tables and constraints exist in PostgreSQL (`psql \dt` and `\d books`, `\d borrow_records`).
+- [x] Create PostgreSQL database `library_db` and `library_test_db` (via `docker-compose.yml` `postgres:16-alpine`).
+- [x] Implement `app/core/database.py` with `engine`, `SessionLocal`, `Base` naming conventions, and `get_db()`.
+- [x] Define all 5 models matching [`03_database_design.md`](03_database_design.md), including every `UNIQUE`, `FOREIGN KEY ... ON DELETE RESTRICT`, `CHECK` constraint, and index.
+- [x] Initialize Alembic and wire `target_metadata = Base.metadata` and `DATABASE_URL` from `app/core/config.py`.
+- [x] Generate `0001_initial_schema` (`6fbdb5b3c18e`) migration, inspect every line, and run `alembic upgrade head`.
+- [x] Update `GET /api/v1/health` to verify real PostgreSQL connectivity (`200` connected / `503` unreachable).
+- [x] Confirm tables and constraints exist in PostgreSQL (`psql \dt` and `CHECK` constraint rejection test) and add `scripts/seed.py --demo`.
 
 ### Definition of Done
 - `alembic upgrade head` creates all 5 tables cleanly on an empty database.

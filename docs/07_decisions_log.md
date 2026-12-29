@@ -158,6 +158,14 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** Hardcoding `UTC` (can shift late-evening local returns across midnight).
 - **Affected Specs:** `docs/05_business_rules.md`, `app/core/config.py`, `.env.example`.
 
+### `DEC-019` — Docker Compose PostgreSQL 16 for Local Development & Testing
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Provide `docker-compose.yml` running `postgres:16-alpine` on port `5432` with persistent volume `lms_postgres_data`, provisioning both `library_db` and `library_test_db`.
+- **Rationale:** Host machine has no local PostgreSQL installation; Docker Compose gives learners an instant, reproducible PostgreSQL 16 instance matching production behavior.
+- **Alternatives Considered:** Installing PostgreSQL via Homebrew on host, falling back to SQLite (rejected per `DEC-002`).
+- **Affected Specs:** `docs/06_project_roadmap.md`, `docs/08_testing_strategy.md`, `docker-compose.yml`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)
