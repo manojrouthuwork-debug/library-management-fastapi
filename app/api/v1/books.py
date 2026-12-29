@@ -96,3 +96,4 @@ def delete_book(
     """Delete a book if it has no borrowing records."""
     book_service.delete_book(db, book_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+

@@ -254,11 +254,11 @@ library-management-system/
 - Register router in `app/api/v1/router.py`
 
 ### Tasks
-- [ ] Implement `POST /members` (lowercased unique email when provided).
-- [ ] Implement `GET /members` with `search`, `is_active`, `skip`, `limit`.
-- [ ] Implement `GET /members/{member_id}` (returning `active_borrow_count`).
-- [ ] Implement `PUT /members/{member_id}` (preserving unique email rule excluding self).
-- [ ] Implement `PATCH /members/{member_id}/status` (block deactivation if active `BORROWED` records exist — `BR-MEM-02`).
+- [x] Implement `POST /members` (lowercased unique email when provided).
+- [x] Implement `GET /members` with `search`, `is_active`, `skip`, `limit`.
+- [x] Implement `GET /members/{member_id}` (returning `active_borrow_count`).
+- [x] Implement `PUT /members/{member_id}` (preserving unique email rule excluding self).
+- [x] Implement `PATCH /members/{member_id}/status` (block deactivation if active `BORROWED` records exist — `BR-MEM-02`).
 - [ ] Prepare `GET /members/{member_id}/borrows` (wired to borrow service in Phase 5).
 
 ### Definition of Done

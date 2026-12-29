@@ -81,3 +81,4 @@ def delete_category(
     """Delete a category if no books are assigned to it."""
     category_service.delete_category(db, category_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+

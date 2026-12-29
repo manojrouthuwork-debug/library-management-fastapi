@@ -59,3 +59,4 @@ class BookResponse(BaseModel):
     available_copies: int
     borrowed_copies: int
     created_at: datetime
+

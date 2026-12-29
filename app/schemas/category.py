@@ -51,3 +51,4 @@ class CategoryResponse(BaseModel):
     description: Optional[str]
     book_count: int = 0
     created_at: datetime
+

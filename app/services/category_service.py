@@ -163,3 +163,4 @@ def delete_category(db: Session, category_id: int) -> None:
 
     db.delete(category)
     db.commit()
+

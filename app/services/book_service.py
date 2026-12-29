@@ -234,3 +234,4 @@ def delete_book(db: Session, book_id: int) -> None:
 
     db.delete(book)
     db.commit()
+

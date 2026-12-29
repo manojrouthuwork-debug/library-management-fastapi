@@ -61,6 +61,6 @@ For every phase and feature, we follow a 6-step loop:
 
 ## Current Status
 
-- **Current Phase:** Phase 3 Complete (Categories, Books, Search/Pagination & Standardized Error Handling).
-- **Next Step:** Start **Phase 4: Member Management** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
+- **Current Phase:** Phase 4 Complete (Member Management, Search & Status Controls).
+- **Next Step:** Start **Phase 5: Book Issue, Return, Fines & Transactions** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
 
