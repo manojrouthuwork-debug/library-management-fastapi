@@ -410,13 +410,13 @@ library-management-system/
 - Update `README.md` with complete local setup, Docker setup, test commands, and example screenshots/workflows
 
 ### Tasks
-- [ ] Configure Pytest and isolated PostgreSQL test database (never run tests against dev/prod DB!).
-- [ ] Write unit tests for `calculate_overdue_and_fine()`, ISBN normalization, and stock update math.
-- [ ] Write integration tests covering auth, RBAC, CRUD, borrowing, returning, fines, duplicate returns, and reports (see [`08_testing_strategy.md`](08_testing_strategy.md)).
-- [ ] Add basic structured logging middleware/handlers (no passwords or tokens logged).
-- [ ] Create `Dockerfile` and `docker-compose.yml` running `postgres` + `api` (with healthcheck).
-- [ ] Verify clean startup from scratch (`docker compose up --build`, run Alembic migrations, seed Admin, pass full Swagger walkthrough).
-- [ ] Update `README.md` with final setup instructions and commit/push to GitHub.
+- [x] Configure Pytest and isolated PostgreSQL test database (never run tests against dev/prod DB!) — `DEC-026`.
+- [x] Write unit tests for `calculate_overdue_and_fine()`, ISBN normalization, and stock update math.
+- [x] Write integration tests covering auth, RBAC, CRUD, borrowing, returning, fines, duplicate returns, and reports (see [`08_testing_strategy.md`](08_testing_strategy.md)).
+- [x] Add basic structured logging middleware/handlers (no passwords or tokens logged).
+- [x] Create `Dockerfile` and `docker-compose.yml` running `postgres` + `api` (with healthcheck) — `DEC-025`.
+- [x] Verify clean startup from scratch (`docker compose up --build`, run Alembic migrations, seed Admin, pass full Swagger walkthrough).
+- [x] Update `README.md` with final setup instructions and commit/push to GitHub.
 
 ### Definition of Done
 - `pytest` passes 100% cleanly against `library_test_db`.

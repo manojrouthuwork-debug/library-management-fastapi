@@ -206,6 +206,22 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** Title alphabetical tie-break (less stable if titles change); random order (bad for tests).
 - **Affected Specs:** `docs/05_business_rules.md`, `docs/04_api_specification.md`, `app/services/report_service.py`.
 
+### `DEC-025` — Phase 8 Docker Compose API Service Bootstrap
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Add a `Dockerfile` (Python 3.11-slim) and extend `docker-compose.yml` with an `api` service that waits for PostgreSQL health, runs `alembic upgrade head`, seeds the bootstrap `ADMIN` via `python -m scripts.seed --admin`, then starts `uvicorn` on port **8000**. PostgreSQL init script creates **`library_test_db`** for host-side Pytest.
+- **Rationale:** Gives learners a one-command full stack (`docker compose up --build`) while keeping Pytest on a separate test database per `docs/08_testing_strategy.md`.
+- **Alternatives Considered:** Manual migration/seed steps only (more error-prone); running Pytest inside the API container (slower iteration).
+- **Affected Specs:** `docs/06_project_roadmap.md`, `README.md`, `Dockerfile`, `docker-compose.yml`, `docker/postgres-init.sql`.
+
+### `DEC-026` — Pytest DB Cleanup Strategy (`TRUNCATE ... CASCADE`)
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Integration tests use `TEST_DATABASE_URL`, refuse to run if it equals `DATABASE_URL`, migrate once per session, and **truncate all application tables with `RESTART IDENTITY CASCADE` after each test** because services legitimately call `commit()` (issue/return transactions cannot use a simple rolled-back outer transaction).
+- **Rationale:** Matches real service behavior and PostgreSQL; simpler for learners than nested savepoint listeners.
+- **Alternatives Considered:** Per-test transaction rollback only (breaks after `commit()`); SQLite in-memory (rejected in testing strategy).
+- **Affected Specs:** `docs/08_testing_strategy.md`, `tests/conftest.py`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)

@@ -108,7 +108,7 @@ We intentionally avoid extra infrastructure (no Redis, Celery, message queues, o
 
 Version 1 is considered **complete** when:
 
-1. All 8 phases in [`06_project_roadmap.md`](06_project_roadmap.md) meet their Definition of Done.
+1. All 8 phases in [`06_project_roadmap.md`](06_project_roadmap.md) meet their Definition of Done (MVP reached when Phase 8 Pytest + Docker Compose pass).
 2. PostgreSQL schema is created purely through Alembic migrations (no manual table edits).
 3. All endpoints in [`04_api_specification.md`](04_api_specification.md) work in Swagger UI and match their documented schemas and status codes.
 4. Inventory never goes negative or exceeds `total_copies`, even under invalid or concurrent requests.

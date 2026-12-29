@@ -6,69 +6,77 @@ A beginner-friendly, interview-ready REST API backend that teaches how a real-wo
 
 ## What Are We Building?
 
-A backend API that helps a college or community library manage:
+A backend API that helps a college or community library manage books, members, borrowing/returns, fines, reports, and staff authentication (**Admin** / **Librarian** roles).
 
-- Books, categories, and multi-copy inventory (`total_copies` vs `available_copies`)
-- Library members and their borrowing history
-- Book issuing with automatic due dates and availability checks
-- Book returning with automatic overdue day and fine calculation
-- Reports and library statistics
-- Librarian & Admin authentication using JWT and role-based access control
-
-No frontend is required initially — we interact with and test every endpoint through **Swagger UI** (`/docs`) and automated **Pytest** tests.
-
-## Finalized Key Decisions (Quick Summary)
-
-All decisions are formally tracked in [`docs/07_decisions_log.md`](docs/07_decisions_log.md).
-
-| Area | Decision |
-| :--- | :--- |
-| Learner Level | Basic Python (loops, functions, OOP) |
-| Tech Stack | Python, FastAPI, PostgreSQL, SQLAlchemy, Pydantic, JWT, Alembic, Pytest |
-| Default Borrow Duration | **14 days** |
-| Late Return Fine Rate | **₹5 per overdue day** |
-| User Roles | **Admin** and **Librarian** |
-| Login Access | **Only Admins and Librarians log in** (members are managed records) |
-| API Base Path | `/api/v1` |
-| Overdue Status | Derived dynamically from `due_date` for active `BORROWED` records |
-
-## Specification & Implementation Docs
-
-Start here before writing any code:
-
-| Document | Purpose |
-| :--- | :--- |
-| [`AGENTS.md`](AGENTS.md) | Root rules, golden decision-recording rule, and teaching workflow |
-| [`docs/01_project_overview.md`](docs/01_project_overview.md) | Purpose, example scenario, scope, tech stack, glossary |
-| [`docs/02_requirements.md`](docs/02_requirements.md) | Functional (`FR-*`), non-functional (`NFR-*`), and role permissions |
-| [`docs/03_database_design.md`](docs/03_database_design.md) | PostgreSQL schema, ER diagram, constraints, indexes, seed plan |
-| [`docs/04_api_specification.md`](docs/04_api_specification.md) | REST API contract, request/response schemas, error format |
-| [`docs/05_business_rules.md`](docs/05_business_rules.md) | Inventory, issue/return, fine rules, lifecycle & transactions |
-| [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) | Target folder structure & 8-phase implementation guide |
-| [`docs/07_decisions_log.md`](docs/07_decisions_log.md) | Decision log (ADRs), template, and open/pending decisions |
-| [`docs/08_testing_strategy.md`](docs/08_testing_strategy.md) | Pytest setup, test matrix, edge cases, Swagger walkthrough |
-
-## Teaching Approach
-
-For every phase and feature, we follow a 6-step loop:
-
-1. Understand what we are building.
-2. Learn the concept required for the next feature.
-3. Write the code ourselves.
-4. Test the API in Swagger UI (and later Pytest).
-5. Understand *why* the code works.
-6. Record any new decisions in the spec files and move to the next module.
+Interact via **Swagger UI** (`/docs`) and automated **Pytest** tests against PostgreSQL.
 
 ## Current Status
 
-- **Current Phase:** Phase 7 Complete (Reports & Library Statistics).
-- **Next Step:** Start **Phase 8: Automated Testing, Hardening, Docker & Deployment** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
+**Version 1 MVP — all 8 phases complete** (see [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md)).
 
-Local bootstrap (admin + demo data; credentials from `.env` / `.env.example`):
+## Quick Start (Local Python)
 
 ```bash
-.venv/bin/python -m scripts.seed --demo
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # edit secrets if needed
+docker compose up -d postgres
+alembic upgrade head
+python -m scripts.seed --demo
+uvicorn app.main:app --reload
 ```
 
-Then log in via Swagger **Authorize** (`POST /auth/token`) or `POST /auth/login` with JSON.
+- API: http://127.0.0.1:8000  
+- Swagger: http://127.0.0.1:8000/docs  
+- Login: Swagger **Authorize** (`/api/v1/auth/token`) or `POST /api/v1/auth/login` with credentials from `.env`
 
+## Quick Start (Docker — API + PostgreSQL)
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- API: http://127.0.0.1:8000 (migrations + admin seed run on container start — `DEC-025`)  
+- Postgres: `localhost:5432` (`library_db` + `library_test_db` on first volume init)
+
+## Running Tests
+
+Requires PostgreSQL with **`library_test_db`** (created automatically by `docker/postgres-init.sql` on first `postgres` volume init, or by `tests/conftest.py` at runtime).
+
+```bash
+docker compose up -d postgres
+pip install -r requirements.txt
+pytest
+```
+
+Tests **refuse to run** if `TEST_DATABASE_URL` equals `DATABASE_URL` (`DEC-026`).
+
+## Key Decisions
+
+Tracked in [`docs/07_decisions_log.md`](docs/07_decisions_log.md) — borrow limits (`DEC-020`), JWT auth (`DEC-023`), reports (`DEC-024`), Docker (`DEC-025`), Pytest isolation (`DEC-026`), and more.
+
+| Area | Decision |
+| :--- | :--- |
+| Borrow duration | **14 days** |
+| Fine rate | **₹5 / overdue day** |
+| API prefix | `/api/v1` |
+| Overdue | Derived from `due_date` (not stored as DB status) |
+
+## Specification Docs
+
+| Document | Purpose |
+| :--- | :--- |
+| [`docs/01_project_overview.md`](docs/01_project_overview.md) | Scope, stack, glossary |
+| [`docs/02_requirements.md`](docs/02_requirements.md) | `FR-*` / `NFR-*` |
+| [`docs/03_database_design.md`](docs/03_database_design.md) | Schema & constraints |
+| [`docs/04_api_specification.md`](docs/04_api_specification.md) | REST contract |
+| [`docs/05_business_rules.md`](docs/05_business_rules.md) | `BR-*` rules |
+| [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) | 8-phase build guide |
+| [`docs/07_decisions_log.md`](docs/07_decisions_log.md) | ADR log |
+| [`docs/08_testing_strategy.md`](docs/08_testing_strategy.md) | Pytest matrix |
+
+## Teaching Loop
+
+1. Understand → 2. Learn one concept → 3. Build → 4. Test (Swagger / Pytest) → 5. Explain why → 6. Record decisions in specs.

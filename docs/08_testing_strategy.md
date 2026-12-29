@@ -11,7 +11,7 @@
 ## 1. Testing Principles
 
 1. **Test against PostgreSQL, not SQLite.** SQLite behaves differently for `CHECK` constraints, `NUMERIC` precision, and `SELECT ... FOR UPDATE` row locks. Use a dedicated `library_test_db` so tests verify real behavior.
-2. **Complete isolation.** Each test starts from a clean state (transaction rollback fixture or truncated tables) so test order never matters.
+2. **Complete isolation.** Each test starts from a clean state using **`TRUNCATE ... RESTART IDENTITY CASCADE`** after every test (`DEC-026`) because issue/return services call real `commit()` — a single rolled-back outer transaction is not enough.
 3. **Test business rules, not just `200 OK`.** Every critical `BR-*` rule must have at least one positive test and one negative/edge-case test.
 4. **Never hit production/dev DB.** `tests/conftest.py` must read `TEST_DATABASE_URL` and refuse to run if it matches `DATABASE_URL` accidentally.
 
@@ -29,7 +29,7 @@
 
 ## 3. Planned Pytest Fixtures (`tests/conftest.py`)
 
-- `test_engine` (session scope): Connects to `TEST_DATABASE_URL`, runs Alembic migrations (or cleanly rebuilds schema once per test session).
+- `test_engine` (session scope): Connects to `TEST_DATABASE_URL`, temporarily sets `DATABASE_URL` for Alembic (because `alembic/env.py` reads app settings), runs `alembic upgrade head` once per session.
 - `db_session` (function scope): Opens a transaction + session, yields it, and rolls back after each test.
 - `client` (function scope): `TestClient(app)` with `app.dependency_overrides[get_db]` wired to `db_session`.
 - `admin_user` & `admin_headers`: Seeded `ADMIN` + valid `Authorization: Bearer ...` header.
