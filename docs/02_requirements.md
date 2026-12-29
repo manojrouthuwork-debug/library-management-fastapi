@@ -62,6 +62,8 @@ Issuing books creates a borrow record and updates inventory atomically.
 - `FR-05.4` Derive `issued_by` from the authenticated user's JWT (never trust a client-sent user ID).
 - `FR-05.5` Set `issue_date` to the current library date (server-side) and `due_date = issue_date + 14 days` by default.
 - `FR-05.6` Decrement `available_copies` by `1` and insert the `borrow_records` row inside a **single database transaction** with row-level locking.
+- `FR-05.7` Reject issue when the member already has **5 or more** active (`BORROWED`) records (`MAX_BORROWS_EXCEEDED`, configurable via `MAX_BORROWS_PER_MEMBER`, default `5` — see `DEC-020`).
+- `FR-05.8` Reject issue when the member already has an active (`BORROWED`) record for the same `book_id` (`DUPLICATE_ACTIVE_BORROW`, see `DEC-021`).
 
 ### FR-06: Book Return Management (`MUST`)
 

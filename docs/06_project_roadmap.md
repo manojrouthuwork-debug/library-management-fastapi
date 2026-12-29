@@ -259,7 +259,7 @@ library-management-system/
 - [x] Implement `GET /members/{member_id}` (returning `active_borrow_count`).
 - [x] Implement `PUT /members/{member_id}` (preserving unique email rule excluding self).
 - [x] Implement `PATCH /members/{member_id}/status` (block deactivation if active `BORROWED` records exist — `BR-MEM-02`).
-- [ ] Prepare `GET /members/{member_id}/borrows` (wired to borrow service in Phase 5).
+- [x] Prepare `GET /members/{member_id}/borrows` (wired to borrow service in Phase 5).
 
 ### Definition of Done
 - Two members can both omit `email` (`null`), while two members with the same `email` return `409`.
@@ -291,14 +291,16 @@ library-management-system/
 - Register router in `app/api/v1/router.py`
 
 ### Tasks
-- [ ] Write a pure, easily testable helper function `calculate_overdue_and_fine()` using `Decimal` (`BR-FIN-01..04`).
-- [ ] Implement `issue_book()` using `with_for_update()` on the `books` row: check member active, check `available_copies >= 1`, decrement stock, insert `borrow_records` with `due_date = issue_date + 14 days`, commit once.
-- [ ] Implement `return_book()` using `with_for_update()` on `borrow_records` then `books`: reject if already `RETURNED`, record `return_date`, compute `fine_amount`, set `status = 'RETURNED'`, increment stock, commit once.
-- [ ] Implement `GET /borrow/records` with filters (`member_id`, `book_id`, `status` incl. derived `OVERDUE`, `overdue_only`, `skip`, `limit`).
-- [ ] Implement `GET /borrow/records/{record_id}` and wire `GET /members/{member_id}/borrows`.
-- [ ] Verify member deactivation (`PATCH /members/{id}/status`) now blocks members with active borrows (`BR-MEM-02`).
-- [ ] Verify book deletion (`DELETE /books/{id}`) now blocks books with borrow records (`BR-BOOK-05`).
-- [ ] Test issuing the last copy twice, returning the same record twice, and an artificially overdue record (update `due_date` in SQL to verify `OVERDUE` and ₹5/day fine!).
+- [x] Write a pure, easily testable helper function `calculate_overdue_and_fine()` using `Decimal` (`BR-FIN-01..04`).
+- [x] Implement `issue_book()` using `with_for_update()` on the `books` row: check member active, check `available_copies >= 1`, decrement stock, insert `borrow_records` with `due_date = issue_date + 14 days`, commit once.
+- [x] Implement `return_book()` using `with_for_update()` on `borrow_records` then `books`: reject if already `RETURNED`, record `return_date`, compute `fine_amount`, set `status = 'RETURNED'`, increment stock, commit once.
+- [x] Implement `GET /borrow/records` with filters (`member_id`, `book_id`, `status` incl. derived `OVERDUE`, `overdue_only`, `skip`, `limit`).
+- [x] Implement `GET /borrow/records/{record_id}` and wire `GET /members/{member_id}/borrows`.
+- [x] Enforce `MAX_BORROWS_PER_MEMBER` and `DUPLICATE_ACTIVE_BORROW` on issue (`DEC-020`, `DEC-021`).
+- [x] Add `scripts/seed.py --staff` bootstrap librarian and `get_current_issuer_id()` dependency (`DEC-022`).
+- [x] Verify member deactivation (`PATCH /members/{id}/status`) now blocks members with active borrows (`BR-MEM-02`).
+- [x] Verify book deletion (`DELETE /books/{id}`) now blocks books with borrow records (`BR-BOOK-05`).
+- [x] Test issuing the last copy twice, returning the same record twice, and an artificially overdue record (update `due_date` in SQL to verify `OVERDUE` and ₹5/day fine!).
 
 ### Definition of Done
 - Issuing decrements `available_copies` by 1 and sets `due_date = issue_date + 14 days`.

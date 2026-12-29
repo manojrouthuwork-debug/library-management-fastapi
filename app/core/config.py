@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     borrow_duration_days: int = 14
     fine_per_day: Decimal = Decimal("5.00")
     library_timezone: str = "Asia/Kolkata"
+    max_borrows_per_member: int = 5
+
+    # Phase 5 bootstrap staff (DEC-022; replaced by JWT current_user in Phase 6)
+    seed_staff_username: str = "librarian"
+    seed_staff_email: str = "librarian@college.edu"
 
     # Security / JWT (Phase 6)
     jwt_secret_key: str = "change-me-in-env"

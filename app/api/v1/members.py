@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.schemas.borrow import BorrowRecordResponse
 from app.schemas.common import PaginatedResponse
 from app.schemas.member import (
     MemberCreate,
@@ -13,7 +14,7 @@ from app.schemas.member import (
     MemberStatusUpdate,
     MemberUpdate,
 )
-from app.services import member_service
+from app.services import borrow_service, member_service
 
 router = APIRouter(prefix="/members", tags=["Members"])
 
@@ -96,4 +97,31 @@ def update_member_status(
 ) -> MemberResponse:
     """Activate or deactivate a library member."""
     return member_service.update_member_status(db, member_id, payload)
+
+
+@router.get(
+    "/{member_id}/borrows",
+    response_model=PaginatedResponse[BorrowRecordResponse],
+    summary="List a member's borrowing history",
+)
+def list_member_borrows(
+    member_id: int,
+    status: Optional[str] = Query(
+        default=None,
+        description="Filter by BORROWED, RETURNED, or derived OVERDUE",
+    ),
+    overdue_only: Optional[bool] = Query(default=None),
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+) -> PaginatedResponse[BorrowRecordResponse]:
+    """Paginated borrow records for one member."""
+    return borrow_service.list_member_borrows(
+        db,
+        member_id,
+        status=status,
+        overdue_only=overdue_only,
+        skip=skip,
+        limit=limit,
+    )
 

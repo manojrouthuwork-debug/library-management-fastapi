@@ -1,6 +1,7 @@
 """Idempotent seed script for local development.
 
 Usage:
+    .venv/bin/python -m scripts.seed --staff
     .venv/bin/python -m scripts.seed --demo
 """
 
@@ -10,8 +11,12 @@ import argparse
 
 from sqlalchemy import select
 
+from app.core.config import get_settings
 from app.core.database import SessionLocal
-from app.models import Book, Category, Member
+from app.models import Book, Category, Member, User
+
+# Placeholder until Phase 6 wires real password hashing (DEC-022).
+PHASE5_PLACEHOLDER_PASSWORD_HASH = "phase5-not-for-login"
 
 DEMO_CATEGORIES = [
     ("Computer Science", "Programming, algorithms, databases, and systems"),
@@ -38,6 +43,37 @@ DEMO_MEMBERS = [
     ("Rohan Verma", "rohan@college.edu", "9876543212", True),
     ("Meera Nair", None, "9876543213", False),
 ]
+
+
+def seed_staff_user() -> None:
+    """Create bootstrap LIBRARIAN for borrow_records.issued_by (DEC-022)."""
+    settings = get_settings()
+    db = SessionLocal()
+    try:
+        existing = db.scalar(
+            select(User).where(User.username == settings.seed_staff_username)
+        )
+        if existing is None:
+            db.add(
+                User(
+                    username=settings.seed_staff_username,
+                    email=settings.seed_staff_email,
+                    password_hash=PHASE5_PLACEHOLDER_PASSWORD_HASH,
+                    role="LIBRARIAN",
+                    is_active=True,
+                )
+            )
+            db.commit()
+            print(
+                f"Staff user '{settings.seed_staff_username}' created for Phase 5 issuing."
+            )
+        else:
+            print(f"Staff user '{settings.seed_staff_username}' already exists.")
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
 
 
 def seed_demo_data() -> None:
@@ -94,18 +130,28 @@ def seed_demo_data() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Seed Library Management System data.")
     parser.add_argument(
+        "--staff",
+        action="store_true",
+        help="Create bootstrap librarian user for Phase 5 borrow issuing (DEC-022).",
+    )
+    parser.add_argument(
         "--demo",
         action="store_true",
-        help="Insert sample categories, books, and members for local development.",
+        help="Insert sample categories, books, and members; also ensures staff user exists.",
     )
     args = parser.parse_args()
 
     if args.demo:
+        seed_staff_user()
         seed_demo_data()
+    elif args.staff:
+        seed_staff_user()
     else:
-        print("Nothing to seed yet. Pass --demo for sample catalog/member data (Admin seed added in Phase 6).")
+        print(
+            "Nothing to seed. Pass --staff for bootstrap librarian, "
+            "or --demo for staff + sample catalog/members."
+        )
 
 
 if __name__ == "__main__":
     main()
-

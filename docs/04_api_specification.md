@@ -383,8 +383,11 @@ All error responses follow a predictable JSON shape:
 - **Errors:**
   - `400` `BOOK_UNAVAILABLE` (`available_copies == 0`)
   - `400` `MEMBER_INACTIVE` (`is_active == false`)
+  - `400` `MAX_BORROWS_EXCEEDED` (active `BORROWED` count ≥ `MAX_BORROWS_PER_MEMBER`, default `5`, `DEC-020`)
+  - `400` `DUPLICATE_ACTIVE_BORROW` (member already has active borrow for this `book_id`, `DEC-021`)
   - `401` Unauthorized
   - `404` `BOOK_NOT_FOUND` or `MEMBER_NOT_FOUND`
+  - `404` `SEED_STAFF_USER_MISSING` (Phase 5 only — bootstrap librarian not seeded; run `python -m scripts.seed --staff`)
   - `422` Validation error
 
 ### `POST /borrow/return/{record_id}`

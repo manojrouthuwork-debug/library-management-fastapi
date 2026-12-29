@@ -166,14 +166,38 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** Installing PostgreSQL via Homebrew on host, falling back to SQLite (rejected per `DEC-002`).
 - **Affected Specs:** `docs/06_project_roadmap.md`, `docs/08_testing_strategy.md`, `docker-compose.yml`.
 
+### `DEC-020` — Maximum Active Borrows Per Member (5)
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Each member may hold at most **5** concurrently active (`status = 'BORROWED'`) borrow records. The limit is configurable via `MAX_BORROWS_PER_MEMBER` in settings (default `5`). Exceeding the limit returns `400` with error code `MAX_BORROWS_EXCEEDED`.
+- **Rationale:** Mirrors realistic library policy, gives learners a clear business-rule check before stock locking, and keeps abuse scenarios bounded without complex rules.
+- **Alternatives Considered:** Unlimited borrows in v1 (simpler but less realistic); fixed hard-coded `3` (less flexible).
+- **Affected Specs:** `docs/02_requirements.md`, `docs/05_business_rules.md`, `docs/04_api_specification.md`, `app/core/config.py`, `.env.example`.
+
+### `DEC-021` — No Duplicate Active Borrow of Same Book by Same Member
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** A member cannot have more than one active (`BORROWED`) borrow record for the same `book_id` at the same time, even if `available_copies >= 2`. Issue attempts violate this rule with `400` / `DUPLICATE_ACTIVE_BORROW`.
+- **Rationale:** Simplifies member experience and reporting; learners still learn multi-copy inventory when *different* members borrow the same title.
+- **Alternatives Considered:** Allow duplicate active rows for the same `(member_id, book_id)` when stock allows (more flexible, harder to explain and query).
+- **Affected Specs:** `docs/02_requirements.md`, `docs/05_business_rules.md`, `docs/04_api_specification.md`.
+
+### `DEC-022` — Phase 5 Temporary Staff User & Issuer Dependency
+- **Date:** 2026-12-29
+- **Status:** Accepted (superseded in Phase 6 by JWT `current_user.id` per `DEC-013`)
+- **Decision:** Until Phase 6 JWT auth, `scripts/seed.py --staff` (also run as part of `--demo`) creates a bootstrap `LIBRARIAN` user (`SEED_STAFF_USERNAME`, default `librarian`). `POST /borrow/issue` sets `issued_by` via FastAPI dependency `get_current_issuer_id()` that loads that user by username — **not** from the request body. `password_hash` is a non-login placeholder until Phase 6 replaces it with real hashing.
+- **Rationale:** Satisfies `borrow_records.issued_by` FK and teaches dependency injection before JWT complexity.
+- **Alternatives Considered:** Nullable `issued_by` (breaks audit trail); hard-coded user id `1` (fragile across databases).
+- **Affected Specs:** `docs/06_project_roadmap.md`, `app/core/deps.py`, `scripts/seed.py`, `.env.example`, `app/core/config.py`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)
 
 | ID | Question | Impacted Phase | Default Suggestion | Status |
 | :--- | :--- | :---: | :--- | :---: |
-| **OPEN-001** | Should a member have a **maximum active borrow limit** (e.g., 3 or 5 books at once), or unlimited in v1? | Phase 5 | Optional configurable setting (`MAX_BORROWS_PER_MEMBER`, e.g., `5`) | Open |
-| **OPEN-002** | Can the same member borrow **two copies of the exact same book** simultaneously? | Phase 5 | Disallow duplicate active borrow of same `(book_id, member_id)` | Open |
+| **OPEN-001** | Should a member have a **maximum active borrow limit** (e.g., 3 or 5 books at once), or unlimited in v1? | Phase 5 | Optional configurable setting (`MAX_BORROWS_PER_MEMBER`, e.g., `5`) | **Resolved (`DEC-020`)** |
+| **OPEN-002** | Can the same member borrow **two copies of the exact same book** simultaneously? | Phase 5 | Disallow duplicate active borrow of same `(book_id, member_id)` | **Resolved (`DEC-021`)** |
 | **OPEN-003** | Which timezone defines "today" for `issue_date`, `due_date`, and `overdue_days`? | Phase 5 | `Asia/Kolkata` | **Resolved (`DEC-018`)** |
 | **OPEN-004** | Exact PostgreSQL driver & auth packages (`psycopg` v3 vs `psycopg2-binary`; `PyJWT` vs `python-jose`; `pwdlib[bcrypt]` vs `bcrypt`) and pinned versions | Phase 1 / Phase 6 | `psycopg[binary]` (chosen), `PyJWT` + `pwdlib[bcrypt]` (pending Phase 6) | **Partially Resolved (`DEC-017`)** |
 | **OPEN-005** | JWT access token expiration duration | Phase 6 | `60` minutes (`ACCESS_TOKEN_EXPIRE_MINUTES=60`) | Open |

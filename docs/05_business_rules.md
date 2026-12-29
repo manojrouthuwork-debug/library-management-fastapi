@@ -57,6 +57,8 @@ Every rule has a unique ID so code comments, tests, and interview explanations c
 | **BR-ISS-04** | `issued_by` is always derived from the authenticated user's JWT (`current_user.id`). | — |
 | **BR-ISS-05** | `issue_date` is set by the server to the current library date; **default borrowing duration is 14 days**, so `due_date = issue_date + 14 days`. | — |
 | **BR-ISS-06** | `books.available_copies` must decrease by `1` in the **exact same database transaction** as inserting `borrow_records`, after acquiring a row lock (`SELECT ... FROM books WHERE id = :book_id FOR UPDATE`). | Transaction / Race Guard |
+| **BR-ISS-07** | A member may not have more than **`MAX_BORROWS_PER_MEMBER`** active (`BORROWED`) records (default **5**, `DEC-020`). | `400 MAX_BORROWS_EXCEEDED` |
+| **BR-ISS-08** | A member may not have two active (`BORROWED`) records for the same `book_id` (`DEC-021`). | `400 DUPLICATE_ACTIVE_BORROW` |
 
 ### Concurrency Walkthrough (Why `FOR UPDATE` Matters)
 

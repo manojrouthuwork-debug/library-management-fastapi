@@ -77,6 +77,9 @@
 - [ ] Issuing an available book to an active member returns `201`, sets `due_date = issue_date + 14 days`, sets `issued_by` from JWT, and decrements `available_copies` by `1`.
 - [ ] Issuing when `available_copies == 0` returns `400 BOOK_UNAVAILABLE` and creates no record.
 - [ ] Issuing to an inactive member returns `400 MEMBER_INACTIVE` and does not change stock.
+- [ ] Issuing when member already has `MAX_BORROWS_PER_MEMBER` active borrows returns `400 MAX_BORROWS_EXCEEDED` (`DEC-020`).
+- [ ] Issuing the same book twice to the same member while the first is still `BORROWED` returns `400 DUPLICATE_ACTIVE_BORROW` (`DEC-021`).
+- [ ] Issuing without bootstrap staff user seeded returns `404 SEED_STAFF_USER_MISSING` until `python -m scripts.seed --staff` (`DEC-022`).
 - [ ] Returning on time returns `200`, `fine_amount == "0.00"`, `status == "RETURNED"`, and increments `available_copies` by `1`.
 - [ ] Returning an overdue record returns `200`, exact `fine_amount == overdue_days * ₹5.00`, and increments `available_copies` by `1`.
 - [ ] Returning the same record twice returns `400 ALREADY_RETURNED` and does **not** increment `available_copies` again.
