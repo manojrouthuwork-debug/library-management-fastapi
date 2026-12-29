@@ -381,10 +381,10 @@ library-management-system/
 - Register router in `app/api/v1/router.py`
 
 ### Tasks
-- [ ] Implement `GET /reports/dashboard` using single clean aggregate queries (`COALESCE(..., 0)` so empty tables return `0`, not `NULL`).
-- [ ] Implement `GET /reports/overdue` ordered by oldest `due_date` first, returning `overdue_days` and `estimated_fine`.
-- [ ] Implement `GET /reports/most-borrowed` using `JOIN` + `GROUP BY` + `ORDER BY COUNT DESC` + `LIMIT`.
-- [ ] Cross-check that `borrowed_copies` on `/reports/dashboard` equals the count of active `BORROWED` rows in `borrow_records`.
+- [x] Implement `GET /reports/dashboard` using single clean aggregate queries (`COALESCE(..., 0)` so empty tables return `0`, not `NULL`).
+- [x] Implement `GET /reports/overdue` ordered by oldest `due_date` first, returning `overdue_days` and `estimated_fine`.
+- [x] Implement `GET /reports/most-borrowed` using `JOIN` + `GROUP BY` + `ORDER BY COUNT DESC` + `LIMIT` (tie-break `DEC-024`).
+- [x] Cross-check that `borrowed_copies` on `/reports/dashboard` equals the count of active `BORROWED` rows in `borrow_records`.
 
 ### Definition of Done
 - All three report endpoints work with both an empty database (zeros/empty lists, no `500` errors!) and seeded data.

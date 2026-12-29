@@ -61,8 +61,8 @@ For every phase and feature, we follow a 6-step loop:
 
 ## Current Status
 
-- **Current Phase:** Phase 6 Complete (Authentication, JWT & Role-Based Access Control).
-- **Next Step:** Start **Phase 7: Reports & Library Statistics** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
+- **Current Phase:** Phase 7 Complete (Reports & Library Statistics).
+- **Next Step:** Start **Phase 8: Automated Testing, Hardening, Docker & Deployment** in [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md).
 
 Local bootstrap (admin + demo data; credentials from `.env` / `.env.example`):
 

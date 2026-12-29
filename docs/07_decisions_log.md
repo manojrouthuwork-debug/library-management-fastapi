@@ -198,6 +198,14 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** `python-jose` (older ecosystem); `passlib` (maintenance mode); JSON-only login (poor Swagger UX); trusting JWT `role` without DB lookup (unsafe if role changes).
 - **Affected Specs:** `docs/04_api_specification.md`, `requirements.txt` (includes `python-multipart` for OAuth2 form login), `app/core/security.py`, `app/core/deps.py`, all protected `app/api/v1/*` routers, `scripts/seed.py`.
 
+### `DEC-024` — Most-Borrowed Tie-Breaking Order
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** `GET /reports/most-borrowed` orders by `borrow_count` descending, then by `book_id` ascending when counts tie (stable, deterministic ranking for tests and Swagger demos).
+- **Rationale:** SQL `ORDER BY COUNT DESC` alone is non-deterministic across databases/executions when ties exist; a secondary key is a standard reporting pattern.
+- **Alternatives Considered:** Title alphabetical tie-break (less stable if titles change); random order (bad for tests).
+- **Affected Specs:** `docs/05_business_rules.md`, `docs/04_api_specification.md`, `app/services/report_service.py`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)

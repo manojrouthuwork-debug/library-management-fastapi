@@ -142,7 +142,7 @@ stateDiagram-v2
 | **BR-RPT-01** | `borrowed_copies` in dashboard reports is calculated as `SUM(total_copies - available_copies)` (which must match the count of `borrow_records` where `status = 'BORROWED'` — great consistency check for tests!). |
 | **BR-RPT-02** | `overdue_records_count` counts `borrow_records` where `status = 'BORROWED' AND due_date < today`. |
 | **BR-RPT-03** | `total_recorded_fines` sums `fine_amount` from `borrow_records` where `status = 'RETURNED'` (clearly distinct from `estimated_fine` on currently unreturned overdue books). |
-| **BR-RPT-04** | Most-borrowed books ranks books by total `borrow_records` count (`COUNT(borrow_records.id)`), including returned and currently borrowed records, descending. |
+| **BR-RPT-04** | Most-borrowed books ranks books by total `borrow_records` count (`COUNT(borrow_records.id)`), including returned and currently borrowed records, descending. Ties break by `book_id` ascending (`DEC-024`). |
 
 ---
 

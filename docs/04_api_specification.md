@@ -477,7 +477,7 @@ All error responses follow a predictable JSON shape:
 ### `GET /reports/most-borrowed`
 
 - **Auth:** `ADMIN`, `LIBRARIAN`
-- **Query Params:** `limit` (default `10`, `1..50`).
+- **Query Params:** `limit` (default `10`, `1..50`). Results sort by `borrow_count` descending; ties use lowest `book_id` first (`DEC-024`).
 - **Response `200`:**
 ```json
 {

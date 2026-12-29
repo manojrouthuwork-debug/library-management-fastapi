@@ -90,7 +90,7 @@
 - [ ] Dashboard works on an empty DB (all counts `0`, fines `"0.00"`, no `500` errors).
 - [ ] Dashboard totals match seeded data and `borrowed_copies` equals active `BORROWED` record count.
 - [ ] Overdue report lists overdue records oldest `due_date` first with correct `estimated_fine`.
-- [ ] Most-borrowed report orders descending by borrow count and respects `limit`.
+- [ ] Most-borrowed report orders descending by borrow count, breaks ties by `book_id` (`DEC-024`), and respects `limit`.
 
 ---
 
