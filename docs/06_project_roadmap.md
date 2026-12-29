@@ -41,7 +41,7 @@ By the end of Phase 8, our repository will look like this clean, layered backend
 library-management-system/
 ├── AGENTS.md                       # Root rules (decision-recording golden rule)
 ├── README.md                       # Project overview & quickstart
-├── docs/                           # SRS & living specification files (01–08)
+├── docs/                           # SRS & living specification files (01–09)
 ├── alembic/                        # Database migrations (created in Phase 2)
 │   ├── env.py
 │   └── versions/

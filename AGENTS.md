@@ -25,6 +25,7 @@ Whenever a product, technical, architectural, schema, API, security, business-ru
 | Phase order, folder structure, tasks, Definition of Done | [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) |
 | Every decision (ADR history + open/pending questions) | [`docs/07_decisions_log.md`](docs/07_decisions_log.md) |
 | Test strategy, fixtures, test matrix, Swagger checks | [`docs/08_testing_strategy.md`](docs/08_testing_strategy.md) |
+| Local clone/run/Swagger/Pytest instructions for learners | [`docs/09_local_setup_guide.md`](docs/09_local_setup_guide.md) |
 
 ## Teaching & Engineering Principles
 
@@ -53,7 +54,7 @@ This project is designed for learners with **basic Python knowledge (loops, func
 Before finishing any change that introduces or alters behavior:
 
 - [ ] Added/updated a `DEC-XXX` entry in `docs/07_decisions_log.md`
-- [ ] Updated affected file(s) in `docs/01_*.md` through `docs/08_*.md`
+- [ ] Updated affected file(s) in `docs/01_*.md` through `docs/09_*.md`
 - [ ] Verified terminology, field names, statuses, and HTTP codes match across all specs
 - [ ] Updated `README.md` if project scope, setup steps, or doc links changed
 

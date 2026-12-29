@@ -222,6 +222,14 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** Per-test transaction rollback only (breaks after `commit()`); SQLite in-memory (rejected in testing strategy).
 - **Affected Specs:** `docs/08_testing_strategy.md`, `tests/conftest.py`.
 
+### `DEC-027` — Dedicated Local Setup Guide (`docs/09_local_setup_guide.md`)
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Maintain a learner-facing **local setup and usage** document as [`docs/09_local_setup_guide.md`](09_local_setup_guide.md), linked from `README.md`, covering Path A (venv + Docker Postgres), Path B (full Compose), Swagger walkthrough, Pytest, and troubleshooting.
+- **Rationale:** README stays short; learners need one narrative spec for “clone → run → test” without hunting across phases 1–8.
+- **Alternatives Considered:** README-only instructions (gets too long); wiki outside repo (violates context-preservation rule).
+- **Affected Specs:** `README.md`, `docs/09_local_setup_guide.md`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)

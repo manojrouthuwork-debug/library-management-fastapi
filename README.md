@@ -14,6 +14,8 @@ Interact via **Swagger UI** (`/docs`) and automated **Pytest** tests against Pos
 
 **Version 1 MVP — all 8 phases complete** (see [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md)).
 
+**New learners:** follow the full step-by-step guide in [`docs/09_local_setup_guide.md`](docs/09_local_setup_guide.md) (paths, credentials, Swagger, Pytest, troubleshooting).
+
 ## Quick Start (Local Python)
 
 ```bash
@@ -76,6 +78,7 @@ Tracked in [`docs/07_decisions_log.md`](docs/07_decisions_log.md) — borrow lim
 | [`docs/06_project_roadmap.md`](docs/06_project_roadmap.md) | 8-phase build guide |
 | [`docs/07_decisions_log.md`](docs/07_decisions_log.md) | ADR log |
 | [`docs/08_testing_strategy.md`](docs/08_testing_strategy.md) | Pytest matrix |
+| [`docs/09_local_setup_guide.md`](docs/09_local_setup_guide.md) | **Local setup & usage** (clone → run → Swagger → tests) |
 
 ## Teaching Loop
 
