@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.deps import get_current_user
 from app.schemas.borrow import BorrowRecordResponse
 from app.schemas.common import PaginatedResponse
 from app.schemas.member import (
@@ -16,7 +17,11 @@ from app.schemas.member import (
 )
 from app.services import borrow_service, member_service
 
-router = APIRouter(prefix="/members", tags=["Members"])
+router = APIRouter(
+    prefix="/members",
+    tags=["Members"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.post(

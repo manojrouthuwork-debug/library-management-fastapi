@@ -12,7 +12,7 @@
 
 ### Authentication
 
-All endpoints **except** `GET /api/v1/health` and `POST /api/v1/auth/login` require:
+All endpoints **except** `GET /api/v1/health`, `POST /api/v1/auth/login`, and `POST /api/v1/auth/token` require:
 
 ```http
 Authorization: Bearer <access_token>
@@ -101,7 +101,6 @@ All error responses follow a predictable JSON shape:
   "password": "StrongPassword123"
 }
 ```
-  > Note on Swagger UI "Authorize" button: FastAPI's `OAuth2PasswordBearer` expects form data (`application/x-www-form-urlencoded`) if wired directly. In Phase 6 we will decide and log in [`07_decisions_log.md`](07_decisions_log.md) whether `POST /auth/login` accepts JSON (matching this baseline) or OAuth2 form data (or offers `/auth/token` for Swagger convenience).
 - **Response `200`:**
 ```json
 {
@@ -117,6 +116,19 @@ All error responses follow a predictable JSON shape:
 }
 ```
 - **Errors:** `401` (`INVALID_CREDENTIALS` or `USER_INACTIVE`).
+
+### `POST /auth/token`
+
+- **Auth:** None
+- **Purpose:** OAuth2-compatible login for Swagger UI **Authorize** (`DEC-023`). Accepts `application/x-www-form-urlencoded` with `username` and `password` (same credentials as `POST /auth/login`).
+- **Response `200`:**
+```json
+{
+  "access_token": "<JWT_TOKEN>",
+  "token_type": "bearer"
+}
+```
+- **Errors:** Same as `POST /auth/login` (`401` `INVALID_CREDENTIALS` or `USER_INACTIVE`).
 
 ### `GET /auth/me`
 
@@ -387,7 +399,6 @@ All error responses follow a predictable JSON shape:
   - `400` `DUPLICATE_ACTIVE_BORROW` (member already has active borrow for this `book_id`, `DEC-021`)
   - `401` Unauthorized
   - `404` `BOOK_NOT_FOUND` or `MEMBER_NOT_FOUND`
-  - `404` `SEED_STAFF_USER_MISSING` (Phase 5 only — bootstrap librarian not seeded; run `python -m scripts.seed --staff`)
   - `422` Validation error
 
 ### `POST /borrow/return/{record_id}`

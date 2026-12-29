@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     # Phase 5 bootstrap staff (DEC-022; replaced by JWT current_user in Phase 6)
     seed_staff_username: str = "librarian"
     seed_staff_email: str = "librarian@college.edu"
+    seed_staff_password: str = "ChangeMeLib123!"
 
     # Security / JWT (Phase 6)
     jwt_secret_key: str = "change-me-in-env"

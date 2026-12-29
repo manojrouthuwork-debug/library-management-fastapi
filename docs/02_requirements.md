@@ -17,7 +17,7 @@ Users (Admins and Librarians) must securely authenticate to access the API.
 - `FR-01.1` Users can log in with username and password to receive a signed JWT access token.
 - `FR-01.2` Passwords must be stored as salted cryptographic hashes — never in plaintext.
 - `FR-01.3` Inactive users (`is_active = false`) must not be able to log in or use previously issued tokens.
-- `FR-01.4` All business endpoints require a valid `Authorization: Bearer <token>` header (except `POST /auth/login` and `GET /health`).
+- `FR-01.4` All business endpoints require a valid `Authorization: Bearer <token>` header (except `POST /auth/login`, `POST /auth/token`, and `GET /health`).
 - `FR-01.5` Authenticated users can inspect their own profile via `GET /auth/me`.
 - `FR-01.6` Invalid credentials return `401 Unauthorized` without revealing whether the username or password was wrong.
 

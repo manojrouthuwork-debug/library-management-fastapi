@@ -6,12 +6,17 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.deps import get_current_issuer_id
+from app.core.deps import get_current_user
+from app.models import User
 from app.schemas.borrow import BorrowIssueRequest, BorrowRecordResponse
 from app.schemas.common import PaginatedResponse
 from app.services import borrow_service
 
-router = APIRouter(prefix="/borrow", tags=["Borrow & Return"])
+router = APIRouter(
+    prefix="/borrow",
+    tags=["Borrow & Return"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.post(
@@ -23,10 +28,10 @@ router = APIRouter(prefix="/borrow", tags=["Borrow & Return"])
 def issue_book(
     payload: BorrowIssueRequest,
     db: Session = Depends(get_db),
-    issued_by: int = Depends(get_current_issuer_id),
+    current_user: User = Depends(get_current_user),
 ) -> BorrowRecordResponse:
     """Issue one available copy; stock and ledger update in one transaction."""
-    return borrow_service.issue_book(db, payload, issued_by)
+    return borrow_service.issue_book(db, payload, current_user.id)
 
 
 @router.post(

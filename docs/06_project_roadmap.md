@@ -341,13 +341,13 @@ library-management-system/
 - Remove temporary Phase 5 `get_current_issuer_id()` and protect all routers (`categories`, `books`, `members`, `borrow`, `reports`, `users`)
 
 ### Tasks
-- [ ] Decide and log in `07_decisions_log.md`: JWT library (`PyJWT` vs `python-jose`), password hashing library, token expiry duration, and Swagger Authorize format (JSON vs OAuth2 form).
-- [ ] Add `JWT_SECRET_KEY`, `JWT_ALGORITHM="HS256"`, `ACCESS_TOKEN_EXPIRE_MINUTES` to `app/core/config.py` and `.env.example`.
-- [ ] Implement `app/core/security.py` and `app/core/deps.py` (always re-fetch user from DB and check `is_active`!).
-- [ ] Implement `POST /auth/login` (generic `401` for wrong username or password) and `GET /auth/me`.
-- [ ] Implement `ADMIN`-only user management: `POST /users`, `GET /users`, `PATCH /users/{user_id}/status` (with `CANNOT_DEACTIVATE_SELF`).
-- [ ] Wire `Depends(get_current_user)` onto every protected router and replace the temporary issuer ID in `borrow.py` with `current_user.id`.
-- [ ] Seed the initial `ADMIN` user via `scripts/seed.py`, log in, create a `LIBRARIAN` account, and verify `LIBRARIAN` gets `403` on `/users`.
+- [x] Decide and log in `07_decisions_log.md`: JWT library (`PyJWT` vs `python-jose`), password hashing library, token expiry duration, and Swagger Authorize format (JSON vs OAuth2 form) — **`DEC-023`**.
+- [x] Add `JWT_SECRET_KEY`, `JWT_ALGORITHM="HS256"`, `ACCESS_TOKEN_EXPIRE_MINUTES` to `app/core/config.py` and `.env.example`.
+- [x] Implement `app/core/security.py` and `app/core/deps.py` (always re-fetch user from DB and check `is_active`!).
+- [x] Implement `POST /auth/login` (generic `401` for wrong username or password), `POST /auth/token` (Swagger), and `GET /auth/me`.
+- [x] Implement `ADMIN`-only user management: `POST /users`, `GET /users`, `PATCH /users/{user_id}/status` (with `CANNOT_DEACTIVATE_SELF`).
+- [x] Wire `Depends(get_current_user)` onto every protected router and replace the temporary issuer ID in `borrow.py` with `current_user.id`.
+- [x] Seed the initial `ADMIN` user via `scripts/seed.py --admin` / `--demo`, log in, create a `LIBRARIAN` account, and verify `LIBRARIAN` gets `403` on `/users`.
 
 ### Definition of Done
 - Calling `/books` without a token returns `401`.

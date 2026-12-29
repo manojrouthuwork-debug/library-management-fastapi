@@ -6,11 +6,16 @@ from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.deps import get_current_user
 from app.schemas.book import BookCreate, BookResponse, BookUpdate
 from app.schemas.common import PaginatedResponse
 from app.services import book_service
 
-router = APIRouter(prefix="/books", tags=["Books"])
+router = APIRouter(
+    prefix="/books",
+    tags=["Books"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.post(

@@ -190,6 +190,14 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 - **Alternatives Considered:** Nullable `issued_by` (breaks audit trail); hard-coded user id `1` (fragile across databases).
 - **Affected Specs:** `docs/06_project_roadmap.md`, `app/core/deps.py`, `scripts/seed.py`, `.env.example`, `app/core/config.py`.
 
+### `DEC-023` — Phase 6 Auth Stack, Token Lifetime & Swagger Login Path
+- **Date:** 2026-12-29
+- **Status:** Accepted (supersedes Phase 5 issuer workaround in `DEC-022`)
+- **Decision:** Use **`PyJWT`** for JWT signing/verification (`HS256`), **`pwdlib[bcrypt]`** with explicit **`BcryptHasher`** (avoids optional Argon2 dependency on learner machines) for password hashing, **`ACCESS_TOKEN_EXPIRE_MINUTES=60`** (configurable), JWT claims **`sub`** (user id as string) and **`role`** (informational only — every protected request still re-loads the user from PostgreSQL and checks `is_active`). Expose **`POST /auth/login`** with **JSON** (`username`, `password`) per API spec **and** **`POST /auth/token`** with **`application/x-www-form-urlencoded`** (OAuth2 password form) for Swagger UI **Authorize**. All routes except `GET /health` and the two login endpoints require `Authorization: Bearer <token>`.
+- **Rationale:** JSON login matches the written API contract; OAuth2 form endpoint gives learners one-click Swagger auth without changing the primary login shape.
+- **Alternatives Considered:** `python-jose` (older ecosystem); `passlib` (maintenance mode); JSON-only login (poor Swagger UX); trusting JWT `role` without DB lookup (unsafe if role changes).
+- **Affected Specs:** `docs/04_api_specification.md`, `requirements.txt` (includes `python-multipart` for OAuth2 form login), `app/core/security.py`, `app/core/deps.py`, all protected `app/api/v1/*` routers, `scripts/seed.py`.
+
 ---
 
 ## 3. Open / Pending Decisions (Resolve Before Implementing Affected Phase)
@@ -199,9 +207,9 @@ Whenever any decision is made, revised, or superseded, add or update an entry be
 | **OPEN-001** | Should a member have a **maximum active borrow limit** (e.g., 3 or 5 books at once), or unlimited in v1? | Phase 5 | Optional configurable setting (`MAX_BORROWS_PER_MEMBER`, e.g., `5`) | **Resolved (`DEC-020`)** |
 | **OPEN-002** | Can the same member borrow **two copies of the exact same book** simultaneously? | Phase 5 | Disallow duplicate active borrow of same `(book_id, member_id)` | **Resolved (`DEC-021`)** |
 | **OPEN-003** | Which timezone defines "today" for `issue_date`, `due_date`, and `overdue_days`? | Phase 5 | `Asia/Kolkata` | **Resolved (`DEC-018`)** |
-| **OPEN-004** | Exact PostgreSQL driver & auth packages (`psycopg` v3 vs `psycopg2-binary`; `PyJWT` vs `python-jose`; `pwdlib[bcrypt]` vs `bcrypt`) and pinned versions | Phase 1 / Phase 6 | `psycopg[binary]` (chosen), `PyJWT` + `pwdlib[bcrypt]` (pending Phase 6) | **Partially Resolved (`DEC-017`)** |
-| **OPEN-005** | JWT access token expiration duration | Phase 6 | `60` minutes (`ACCESS_TOKEN_EXPIRE_MINUTES=60`) | Open |
-| **OPEN-006** | Should `POST /auth/login` accept JSON only, or also provide an OAuth2 form endpoint so Swagger's built-in "Authorize" popup works directly? | Phase 6 | Keep JSON `POST /auth/login` + optionally add OAuth2-compatible `POST /auth/token` for Swagger | Open |
+| **OPEN-004** | Exact PostgreSQL driver & auth packages (`psycopg` v3 vs `psycopg2-binary`; `PyJWT` vs `python-jose`; `pwdlib[bcrypt]` vs `bcrypt`) and pinned versions | Phase 1 / Phase 6 | `psycopg[binary]` (chosen), `PyJWT` + `pwdlib[bcrypt]` (pending Phase 6) | **Resolved (`DEC-017`, `DEC-023`)** |
+| **OPEN-005** | JWT access token expiration duration | Phase 6 | `60` minutes (`ACCESS_TOKEN_EXPIRE_MINUTES=60`) | **Resolved (`DEC-023`)** |
+| **OPEN-006** | Should `POST /auth/login` accept JSON only, or also provide an OAuth2 form endpoint so Swagger's built-in "Authorize" popup works directly? | Phase 6 | Keep JSON `POST /auth/login` + optionally add OAuth2-compatible `POST /auth/token` for Swagger | **Resolved (`DEC-023`)** |
 | **OPEN-007** | Deployment target for Phase 8 (local Docker only vs Render / Railway / Fly.io / VPS) | Phase 8 | Local Docker Compose first, then pick cloud host | Open |
 
 ---
