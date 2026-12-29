@@ -96,3 +96,4 @@ def update_member_status(
 ) -> MemberResponse:
     """Activate or deactivate a library member."""
     return member_service.update_member_status(db, member_id, payload)
+

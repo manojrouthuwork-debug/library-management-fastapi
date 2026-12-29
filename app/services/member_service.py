@@ -225,3 +225,4 @@ def update_member_status(
     db.commit()
     db.refresh(member)
     return _to_member_response(member, active_borrow_count=active_count)
+

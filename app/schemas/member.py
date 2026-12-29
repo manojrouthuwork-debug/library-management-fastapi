@@ -79,3 +79,4 @@ class MemberResponse(BaseModel):
     is_active: bool
     active_borrow_count: int = 0
     created_at: datetime
+
